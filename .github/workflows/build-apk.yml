@@ -17,6 +17,7 @@ jobs:
           channel: stable
       - run: mkdir -p lib && cp main.dart lib/main.dart
       - run: flutter create . --platforms=android --project-name mica_ai
+      - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><application|' android/app/src/main/AndroidManifest.xml
       - run: flutter pub get
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v4
